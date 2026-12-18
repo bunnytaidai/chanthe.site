@@ -673,6 +673,15 @@ tr:last-child td {
   color: #5eead4;
 }
 
+.site-footer code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+.prose .disclosure-box h3 {
+  margin-top: 0;
+}
+
 .footer-bottom {
   padding-top: 24px;
   display: grid;
