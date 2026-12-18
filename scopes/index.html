@@ -93,9 +93,33 @@
                 <td><code>https://www.googleapis.com/auth/gmail.readonly</code></td>
                 <td><span class="pill pill-amber">Restricted · Read-only</span></td>
                 <td>Optional</td>
-                <td><code>gmail.v1.users.getProfile</code></td>
-                <td>Enriches <code>GET_MAIL_PROFILE</code> with aggregate mailbox counts (<code>messagesTotal</code>, <code>threadsTotal</code>) for status verification.</td>
-                <td>Does <strong>not</strong> send, draft, forward, label, archive, or delete emails.</td>
+                <td><code>gmail.v1.users.getProfile</code>, <code>users.messages.list</code>, <code>users.messages.get</code></td>
+                <td>Enriches <code>GET_MAIL_PROFILE</code> with mailbox counts and powers the operator-triggered, sandboxed in-app inbox &amp; watch rules (e.g., Google Family Group, Google One billing, and security alerts).</td>
+                <td>Does <strong>not</strong> send, draft, forward, label, archive, modify, or delete emails.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/gmail.send</code></td>
+                <td><span class="pill pill-amber">Restricted · Send-only</span></td>
+                <td>Optional</td>
+                <td><code>gmail.v1.users.messages.send</code></td>
+                <td>Allows an operator who explicitly authorizes it to send user-composed messages or up to <strong>1&ndash;5</strong> invitation reminder emails after explicit in-app preview.</td>
+                <td>Does <strong>not</strong> read, modify, or delete inbox messages; unbounded bulk/marketing email is blocked.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/drive.readonly</code></td>
+                <td><span class="pill pill-amber">Restricted · Read-only</span></td>
+                <td>Optional</td>
+                <td><code>drive.v3.files.list</code> (when enabled)</td>
+                <td>Optional read-only inspection of file metadata or quota when explicitly enabled by the operator.</td>
+                <td>Does <strong>not</strong> create, edit, share, or delete Drive files.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/spreadsheets.readonly</code></td>
+                <td><span class="pill pill-slate">Sensitive · Read-only</span></td>
+                <td>Optional</td>
+                <td><code>sheets.v4.spreadsheets.get</code> (when enabled)</td>
+                <td>Optional read-only access to operator-selected Google Sheets when explicitly enabled.</td>
+                <td>Does <strong>not</strong> edit, create, or delete spreadsheets.</td>
               </tr>
               <tr>
                 <td><code>script.*</code> (operator-configured)</td>

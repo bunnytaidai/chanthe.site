@@ -55,10 +55,11 @@
     <article class="container-narrow prose">
       <div class="notice-amber" data-lang="vi" style="margin-bottom:24px;">
         <strong>Bản tóm tắt tiếng Việt:</strong> Chanthe Hub chỉ truy cập dữ liệu Google khi bạn chủ động
-        ủy quyền qua Google OAuth 2.0 (email, tên, ảnh đại diện, và tùy chọn siêu dữ liệu Gmail chỉ-đọc /
-        Apps Script). Mọi token đều được mã hóa <code>AES-256-GCM</code> trên hạ tầng tự lưu trữ của quản
-        trị viên. Chúng tôi không bán dữ liệu, không quảng cáo, và không dùng dữ liệu Google để huấn luyện
-        AI/ML. Bản tiếng Anh đầy đủ bên dưới là văn bản pháp lý chính thức dùng cho xác minh Google OAuth.
+        ủy quyền qua Google OAuth 2.0 (email, tên, ảnh đại diện; tùy chọn đọc/lọc Gmail chỉ-đọc, gửi 1–5 thư
+        nhắc mời khi bạn bấm xác nhận, hoặc chạy Apps Script). Mọi token và bản sao lưu phiên đều được mã hóa
+        <code>AES-256-GCM</code> trên hạ tầng tự lưu trữ của quản trị viên. Chúng tôi không bán dữ liệu,
+        không quảng cáo, và không dùng dữ liệu Google để huấn luyện AI/ML. Bản tiếng Anh đầy đủ bên dưới là
+        văn bản pháp lý chính thức dùng cho xác minh Google OAuth.
       </div>
 
       <p>
@@ -101,11 +102,27 @@
           access is granted), token type, granted scope list, and expiration timestamps.
         </li>
         <li>
-          <strong>Optional Gmail Profile Metadata</strong> (<code>https://www.googleapis.com/auth/gmail.readonly</code>):
+          <strong>Optional Gmail Read-Only Access</strong> (<code>https://www.googleapis.com/auth/gmail.readonly</code>):
           when explicitly authorized and triggered by the user, Chanthe Hub calls the Gmail API
-          <code>users.getProfile</code> endpoint to read aggregate mailbox counts (such as
-          <code>messagesTotal</code> and <code>threadsTotal</code>). Chanthe Hub does <strong>not</strong>
-          send, compose, modify, or delete emails.
+          (<code>users.getProfile</code>, <code>users.messages.list</code>, and <code>users.messages.get</code>)
+          to read aggregate mailbox counts (<code>messagesTotal</code>, <code>threadsTotal</code>) and to
+          synchronize message headers, sanitized previews/bodies, and extracted links into the operator&rsquo;s
+          self-hosted dashboard so the user can view messages inside the console and apply their own
+          watch rules (for example, highlighting Google Family Group, Google One billing, or security
+          notifications). This scope is strictly read-only and does not modify, label, or delete emails.
+        </li>
+        <li>
+          <strong>Optional Gmail Send Access</strong> (<code>https://www.googleapis.com/auth/gmail.send</code>):
+          only when explicitly enabled, authorized, and manually initiated or confirmed by the operator,
+          Chanthe Hub calls <code>users.messages.send</code> to send user-composed messages or up to
+          <strong>1&ndash;5</strong> reminder emails containing an invitation link (with an explicit
+          in-app preview before sending). Chanthe Hub does <strong>not</strong> support unbounded bulk
+          emailing, unsolicited marketing, or deleting/modifying existing mailbox threads.
+        </li>
+        <li>
+          <strong>Optional Drive &amp; Sheets Read-Only Access</strong> (<code>drive.readonly</code>,
+          <code>spreadsheets.readonly</code>): only when explicitly enabled and invoked by the operator,
+          used strictly to inspect requested file or spreadsheet metadata/values.
         </li>
         <li>
           <strong>Optional Apps Script Execution Data:</strong> if an operator explicitly triggers the
@@ -114,13 +131,16 @@
           returned execution result for display in the console.
         </li>
         <li>
-          <strong>Operator-Entered Metadata:</strong> optional labels, notes, testing-quota flags, and
-          optional per-account proxy URLs supplied by the administrator.
+          <strong>Operator-Entered Metadata &amp; Optional Encrypted Session/SA Backups:</strong> optional
+          labels, country codes, subscription/family-group tracking records (including renewal countdown
+          dates and watch rules), non-secret 2FA method inventory labels (no passwords, TOTP seeds, or
+          backup codes), optional per-account proxy URLs, and optional operator-supplied browser session
+          state or Workspace service account JSON encrypted at rest with <code>AES-256-GCM</code>.
         </li>
         <li>
           <strong>Operational Audit Logs:</strong> timestamps, action names (e.g.,
-          <code>OAUTH_CONNECTED</code>, <code>OAUTH_TOKEN_REFRESHED</code>, <code>JOB_DISPATCHED</code>),
-          actor labels, and sanitized status messages.
+          <code>OAUTH_CONNECTED</code>, <code>OAUTH_TOKEN_REFRESHED</code>, <code>JOB_DISPATCHED</code>,
+          <code>MAIL_SYNCED</code>, <code>MAIL_SENT</code>), actor labels, and sanitized status messages.
         </li>
       </ul>
 
@@ -129,7 +149,8 @@
       <ul>
         <li>Authenticating and displaying authorized accounts inside your Chanthe Hub console.</li>
         <li>Monitoring OAuth token validity, expiration (including Google&rsquo;s 7-day Testing-mode refresh policy), and refreshing expired access tokens on your behalf.</li>
-        <li>Synchronizing requested profile details and optional aggregate Gmail profile counts.</li>
+        <li>Synchronizing requested profile details, aggregate Gmail profile counts, and (when explicitly authorized) operator-initiated mailbox messages and user-configured watch-rule highlights inside the sandboxed in-app viewer.</li>
+        <li>Sending user-composed emails or bounded (1&ndash;5) invitation reminder emails only when explicitly requested and previewed by the operator with <code>gmail.send</code> authorized.</li>
         <li>Executing user-initiated Google Apps Script functions deployed by you.</li>
         <li>Maintaining concurrency safety (one active task per account) and security audit trails.</li>
       </ul>
