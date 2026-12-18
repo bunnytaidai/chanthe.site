@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — Chanthe Hub</title>
+  <meta name="description" content="Terms of Service governing the use of Chanthe Hub (chanthe.site), its documentation, and self-hosted Google OAuth 2.0 orchestration software.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/terms/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a class="active" href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a href="/data-deletion/"><span data-lang="en">Data Deletion</span><span data-lang="vi">Xóa dữ liệu</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Legal &amp; Compliance</div>
+        <h1>Terms of Service</h1>
+        <div class="page-meta">
+          <span><strong>Application:</strong> Chanthe Hub (<code>gacct-hub</code>)</span>
+          <span><strong>Domain:</strong> <code>chanthe.site</code></span>
+          <span><strong>Effective Date:</strong> December 18, 2026</span>
+          <span><strong>Last Updated:</strong> December 18, 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="container-narrow prose">
+      <div class="notice-amber" data-lang="vi" style="margin-bottom:24px;">
+        <strong>Tóm tắt tiếng Việt:</strong> Khi sử dụng Chanthe Hub, bạn cam kết chỉ kết nối các tài khoản
+        thuộc quyền sở hữu hoặc được ủy quyền hợp lệ, tuân thủ Điều khoản dịch vụ của Google, tự bảo mật
+        <code>AUTH_MASTER_KEY</code> và OAuth credentials trên máy chủ của bạn, và không sử dụng công cụ cho
+        mục đích spam, xâm nhập trái phép hay vượt qua cơ chế xác minh bảo mật (2FA/CAPTCHA).
+      </div>
+
+      <p>
+        By accessing <code>https://chanthe.site</code>, deploying or operating <strong>Chanthe Hub</strong>
+        (<code>gacct-hub</code>), or connecting an account via OAuth 2.0, you agree to be bound by these
+        Terms of Service (&ldquo;Terms&rdquo;) and our <a href="/privacy/">Privacy Policy</a>. If you do
+        not agree, do not use the Application.
+      </p>
+
+      <h2>1. Description of the Service</h2>
+      <p>
+        Chanthe Hub is a self-hosted administrative and testing console that lets authorized operators
+        manage connected Google accounts via official Google OAuth 2.0 APIs, monitor token expiration,
+        maintain concurrency locks, review audit logs, and coordinate manual verification queues.
+      </p>
+
+      <h2>2. Eligibility &amp; Account Authorization</h2>
+      <ul>
+        <li>You must be legally capable of entering into a binding agreement in your jurisdiction.</li>
+        <li>You may connect <strong>only</strong> Google accounts that you personally own or for which you hold explicit, documented authorization from the account holder or organization.</li>
+        <li>You are solely responsible for obtaining and maintaining consent from any test users or team members whose accounts are linked to your deployment.</li>
+      </ul>
+
+      <h2>3. Acceptable Use &amp; Compliance with Third-Party Terms</h2>
+      <p>You agree to comply with all applicable laws as well as Google&rsquo;s Terms of Service, Google API Terms of Service, and Gmail Program Policies. You must <strong>not</strong> use Chanthe Hub to:</p>
+      <ul>
+        <li>Access accounts, mailboxes, or scripts without authorization.</li>
+        <li>Bypass, defeat, or circumvent two-factor authentication (2FA), CAPTCHAs, rate limits, security checkpoints, or access controls.</li>
+        <li>Send spam, phishing messages, malware, or unsolicited bulk communications.</li>
+        <li>Harvest, resell, or redistribute personal data belonging to others.</li>
+        <li>Interfere with or disrupt the integrity or performance of Google APIs or third-party services.</li>
+      </ul>
+
+      <h2>4. Credentials, Infrastructure &amp; Security Responsibilities</h2>
+      <p>Because Chanthe Hub is designed to be self-hosted on your own environment, you are responsible for:</p>
+      <ul>
+        <li>Safeguarding your Google Cloud OAuth Client ID and Client Secret, your <code>AUTH_MASTER_KEY</code> encryption key, API access keys, and database credentials.</li>
+        <li>Enabling role-based access control (<code>AUTH_ENABLED=true</code>) and HTTPS/TLS when exposing any deployment beyond a private local machine.</li>
+        <li>Maintaining appropriate backups and complying with Google Auth Platform publishing and quota limits (including the 100 test-user cap in Testing mode).</li>
+      </ul>
+
+      <h2>5. Google API Availability &amp; Limitations</h2>
+      <p>
+        Chanthe Hub relies on official Google APIs for OAuth operations. Features may be unavailable,
+        rate-limited, or altered if Google changes its APIs, scopes, verification policies, or account
+        security rules. In Testing mode, Google may expire refresh tokens after 7 days, requiring manual
+        re-authorization.
+      </p>
+
+      <h2>6. Intellectual Property &amp; Trademarks</h2>
+      <p>
+        The Chanthe Hub name, logo, and website design at <code>chanthe.site</code> belong to their
+        respective owner. Google, Gmail, Google Cloud, Google Workspace, and Google Apps Script are
+        registered trademarks of Google LLC. Chanthe Hub is an independent project and is not affiliated
+        with, endorsed by, or sponsored by Google LLC.
+      </p>
+
+      <h2>7. Disclaimer of Warranties</h2>
+      <p>
+        Chanthe Hub and this website are provided on an <strong>&ldquo;AS IS&rdquo;</strong> and
+        <strong>&ldquo;AS AVAILABLE&rdquo;</strong> basis, without warranties of any kind, whether express
+        or implied, including implied warranties of merchantability, fitness for a particular purpose,
+        and non-infringement. We do not guarantee uninterrupted or error-free operation.
+      </p>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, Chanthe Hub and its maintainers shall not be
+        liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of
+        data, profits, or account access arising out of or related to your use of (or inability to use)
+        the Application or third-party APIs.
+      </p>
+
+      <h2>9. Termination &amp; Revocation</h2>
+      <p>
+        You may stop using Chanthe Hub at any time by revoking OAuth access within the console or via
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>
+        and deleting your deployment and local database. We reserve the right to suspend or discontinue
+        support or hosted OAuth credentials if misuse or policy violations are detected.
+      </p>
+
+      <h2>10. Changes to These Terms</h2>
+      <p>
+        We may revise these Terms periodically by updating this page and changing the &ldquo;Last
+        Updated&rdquo; date. Continued use of Chanthe Hub after updates take effect constitutes
+        acceptance of the revised Terms.
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>
+        Questions regarding these Terms should be directed to
+        <a href="mailto:support@chanthe.site">support@chanthe.site</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>
+          &copy; 2026 Chanthe Hub (chanthe.site) ·
+          <a href="/">Home</a> ·
+          <a href="/privacy/">Privacy Policy</a> ·
+          <a href="/terms/">Terms of Service</a> ·
+          <a href="/scopes/">API Scopes</a> ·
+          <a href="/data-deletion/">Data Deletion</a> ·
+          <a href="/support/">Support</a>
+        </div>
+        <div>Chanthe Hub is independent and is not affiliated with or endorsed by Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>

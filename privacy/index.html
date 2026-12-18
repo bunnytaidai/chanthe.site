@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Chanthe Hub</title>
+  <meta name="description" content="Privacy Policy for Chanthe Hub (chanthe.site), describing how Google user data is accessed, encrypted, used, retained, and deleted in compliance with Google API Services User Data Policy.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/privacy/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a class="active" href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a href="/data-deletion/"><span data-lang="en">Data Deletion</span><span data-lang="vi">Xóa dữ liệu</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Legal &amp; Compliance</div>
+        <h1>Privacy Policy</h1>
+        <div class="page-meta">
+          <span><strong>Application:</strong> Chanthe Hub (<code>gacct-hub</code>)</span>
+          <span><strong>Domain:</strong> <code>chanthe.site</code></span>
+          <span><strong>Effective Date:</strong> December 18, 2026</span>
+          <span><strong>Last Updated:</strong> December 18, 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="container-narrow prose">
+      <div class="notice-amber" data-lang="vi" style="margin-bottom:24px;">
+        <strong>Bản tóm tắt tiếng Việt:</strong> Chanthe Hub chỉ truy cập dữ liệu Google khi bạn chủ động
+        ủy quyền qua Google OAuth 2.0 (email, tên, ảnh đại diện, và tùy chọn siêu dữ liệu Gmail chỉ-đọc /
+        Apps Script). Mọi token đều được mã hóa <code>AES-256-GCM</code> trên hạ tầng tự lưu trữ của quản
+        trị viên. Chúng tôi không bán dữ liệu, không quảng cáo, và không dùng dữ liệu Google để huấn luyện
+        AI/ML. Bản tiếng Anh đầy đủ bên dưới là văn bản pháp lý chính thức dùng cho xác minh Google OAuth.
+      </div>
+
+      <p>
+        This Privacy Policy explains how <strong>Chanthe Hub</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo;
+        or the &ldquo;Application&rdquo;), hosted and documented at <code>https://chanthe.site</code>,
+        accesses, uses, stores, protects, and deletes information—including Google user data—when you
+        use the Application or connect a Google account via Google OAuth 2.0.
+      </p>
+
+      <div class="disclosure-box" style="margin:24px 0;">
+        <h3>Google API Services User Data Policy — Limited Use Disclosure</h3>
+        <p>
+          <strong>Chanthe Hub&rsquo;s use and transfer to any other app of information received from
+          Google APIs will adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy#additional_requirements_for_specific_api_scoping" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the Limited Use requirements.</strong>
+        </p>
+      </div>
+
+      <h2>1. Architecture &amp; Data Controller</h2>
+      <p>
+        Chanthe Hub is a self-hosted account coordination console. When deployed on an operator&rsquo;s
+        own machine or private server, all connected account records, encrypted OAuth tokens, job
+        history, and audit logs are stored directly in the operator&rsquo;s own PostgreSQL and Redis
+        instances. The static website at <code>https://chanthe.site</code> provides documentation,
+        brand verification, and support contact links only; it does not set advertising cookies, run
+        third-party tracking pixels, or collect personal Google account data.
+      </p>
+
+      <h2>2. Information We Access and Collect</h2>
+      <p>Depending on the permissions you explicitly grant during Google OAuth 2.0 sign-in, Chanthe Hub may access:</p>
+      <ul>
+        <li>
+          <strong>Basic Google Profile Information</strong> (<code>openid</code>, <code>email</code>,
+          <code>profile</code>): verified email address, display name, email verification flag, and
+          profile picture URL.
+        </li>
+        <li>
+          <strong>OAuth 2.0 Authorization Tokens:</strong> access token, refresh token (when offline
+          access is granted), token type, granted scope list, and expiration timestamps.
+        </li>
+        <li>
+          <strong>Optional Gmail Profile Metadata</strong> (<code>https://www.googleapis.com/auth/gmail.readonly</code>):
+          when explicitly authorized and triggered by the user, Chanthe Hub calls the Gmail API
+          <code>users.getProfile</code> endpoint to read aggregate mailbox counts (such as
+          <code>messagesTotal</code> and <code>threadsTotal</code>). Chanthe Hub does <strong>not</strong>
+          send, compose, modify, or delete emails.
+        </li>
+        <li>
+          <strong>Optional Apps Script Execution Data:</strong> if an operator explicitly triggers the
+          <code>RUN_APPS_SCRIPT</code> action with their own <code>scriptId</code>, function name, and
+          parameters, the Application sends those inputs to the Google Apps Script API and stores the
+          returned execution result for display in the console.
+        </li>
+        <li>
+          <strong>Operator-Entered Metadata:</strong> optional labels, notes, testing-quota flags, and
+          optional per-account proxy URLs supplied by the administrator.
+        </li>
+        <li>
+          <strong>Operational Audit Logs:</strong> timestamps, action names (e.g.,
+          <code>OAUTH_CONNECTED</code>, <code>OAUTH_TOKEN_REFRESHED</code>, <code>JOB_DISPATCHED</code>),
+          actor labels, and sanitized status messages.
+        </li>
+      </ul>
+
+      <h2>3. How We Use Google User Data</h2>
+      <p>We use accessed Google user data strictly to provide and maintain the user-facing features you initiate:</p>
+      <ul>
+        <li>Authenticating and displaying authorized accounts inside your Chanthe Hub console.</li>
+        <li>Monitoring OAuth token validity, expiration (including Google&rsquo;s 7-day Testing-mode refresh policy), and refreshing expired access tokens on your behalf.</li>
+        <li>Synchronizing requested profile details and optional aggregate Gmail profile counts.</li>
+        <li>Executing user-initiated Google Apps Script functions deployed by you.</li>
+        <li>Maintaining concurrency safety (one active task per account) and security audit trails.</li>
+      </ul>
+
+      <h2>4. Prohibited Uses (No Sale, Ads, or AI/ML Training)</h2>
+      <p>In strict compliance with Google&rsquo;s Limited Use requirements, Chanthe Hub commits to the following:</p>
+      <ul>
+        <li>We <strong>do not sell, rent, or trade</strong> Google user data to any third party.</li>
+        <li>We <strong>do not use or transfer</strong> Google user data for serving advertisements, including retargeting, personalized, or interest-based advertising.</li>
+        <li>We <strong>do not use</strong> Google Workspace or Gmail API user data to develop, improve, or train generalized artificial intelligence (AI) or machine learning (ML) models.</li>
+        <li>We <strong>do not use</strong> Google user data for creditworthiness, lending, surveillance, or user profiling outside the Application&rsquo;s explicit user-facing features.</li>
+        <li>Humans do <strong>not</strong> read Google user data except when (a) you explicitly authorize it or view your own self-hosted console, (b) it is necessary for security purposes such as investigating abuse, or (c) it is required to comply with applicable law.</li>
+      </ul>
+
+      <h2>5. Data Storage, Security, and Encryption</h2>
+      <p>We implement technical safeguards designed to protect authorized credentials and data:</p>
+      <ul>
+        <li><strong>Encryption at Rest:</strong> OAuth <code>access_token</code>, <code>refresh_token</code>, <code>id_token</code>, and optional proxy URLs are encrypted using <code>AES-256-GCM</code> with a 32-byte master key (<code>AUTH_MASTER_KEY</code>) and a unique 12-byte random initialization vector (IV) per value, stored as <code>iv:tag:ciphertext</code> with authenticated tag verification.</li>
+        <li><strong>Encryption in Transit:</strong> All communication with Google OAuth 2.0 endpoints and Google APIs occurs strictly over HTTPS/TLS.</li>
+        <li><strong>CSRF Protection:</strong> Every OAuth flow is protected by a single-use, cryptographically random <code>state</code> token stored with a 10-minute expiration.</li>
+        <li><strong>Secret Redaction:</strong> API responses, error handlers, and audit logs never expose plaintext or encrypted OAuth tokens, client secrets, or proxy passwords.</li>
+        <li><strong>Access Control:</strong> Optional role-based API key middleware (<code>ADMIN</code>, <code>OPERATOR</code>, <code>VIEWER</code>) uses constant-time comparison (<code>timingSafeEqual</code>) and is required in production deployments.</li>
+      </ul>
+
+      <h2>6. Data Sharing and Third-Party Disclosure</h2>
+      <p>Chanthe Hub does not share or transfer Google user data to external third parties, except:</p>
+      <ul>
+        <li><strong>With Google LLC:</strong> to perform OAuth token exchange, refresh, revocation, and user-initiated API requests.</li>
+        <li><strong>With Your Chosen Hosting Infrastructure:</strong> because Chanthe Hub is self-hosted, data resides only on the database and server environment operated by you (e.g., PostgreSQL and Redis).</li>
+        <li><strong>For Legal Compliance:</strong> if required by applicable law, subpoena, or valid governmental request, or to protect against fraud, security incidents, or harm.</li>
+      </ul>
+
+      <h2>7. Data Retention and Deletion</h2>
+      <ul>
+        <li><strong>Active Credentials:</strong> retained only while the account remains connected in your console. For projects operating in Google Auth Platform <em>Testing</em> mode (up to 100 test users), refresh tokens are subject to Google&rsquo;s 7-day expiration policy (<code>7_DAYS_TESTING</code>).</li>
+        <li><strong>Revoked Tokens:</strong> when you click <strong>Revoke</strong>, Chanthe Hub attempts to revoke the token with Google and immediately clears the stored encrypted token columns.</li>
+        <li><strong>Deleted Accounts:</strong> deleting an account in Chanthe Hub immediately cascade-deletes its <code>OAuthCredential</code>, <code>Job</code>, and verification queue records from the database.</li>
+        <li><strong>Support &amp; Deletion Requests:</strong> for any privacy or deletion request sent to <a href="mailto:privacy@chanthe.site">privacy@chanthe.site</a>, we respond and complete eligible deletions within <strong>5 business days</strong> (and no later than 30 days where required by law).</li>
+      </ul>
+
+      <h2>8. Your Rights and How to Revoke Access</h2>
+      <p>You may revoke Chanthe Hub&rsquo;s access to your Google account or request deletion of your data at any time:</p>
+      <ol>
+        <li>Inside the Chanthe Hub dashboard under <strong>Accounts</strong>, select <strong>Revoke</strong> to remove OAuth tokens or <strong>Delete</strong> to remove the entire account record.</li>
+        <li>Directly through your Google Account settings at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a> (locate <strong>Chanthe Hub</strong> and remove access).</li>
+        <li>Follow our step-by-step <a href="/data-deletion/">Data Deletion Guide</a> or email <a href="mailto:privacy@chanthe.site">privacy@chanthe.site</a>.</li>
+      </ol>
+
+      <h2>9. Children&rsquo;s Privacy</h2>
+      <p>
+        Chanthe Hub is intended for adult administrators and developers. It is not directed to children
+        under the age of 13 (or the minimum age of digital consent in your jurisdiction), and we do not
+        knowingly collect personal information from children.
+      </p>
+
+      <h2>10. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in features, security
+        practices, or legal requirements. Any updates will be published on this page with an updated
+        &ldquo;Last Updated&rdquo; date. Material changes affecting how Google user data is used will be
+        clearly noted and, where required, will require renewed user consent.
+      </p>
+
+      <h2>11. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy or how Chanthe Hub handles data, contact us at:
+      </p>
+      <ul>
+        <li><strong>Privacy Email:</strong> <a href="mailto:privacy@chanthe.site">privacy@chanthe.site</a></li>
+        <li><strong>Support Email:</strong> <a href="mailto:support@chanthe.site">support@chanthe.site</a></li>
+        <li><strong>Website:</strong> <a href="https://chanthe.site/">https://chanthe.site/</a></li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>
+          &copy; 2026 Chanthe Hub (chanthe.site) ·
+          <a href="/">Home</a> ·
+          <a href="/privacy/">Privacy Policy</a> ·
+          <a href="/terms/">Terms of Service</a> ·
+          <a href="/scopes/">API Scopes</a> ·
+          <a href="/data-deletion/">Data Deletion</a> ·
+          <a href="/support/">Support</a>
+        </div>
+        <div>Chanthe Hub is independent and is not affiliated with or endorsed by Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>

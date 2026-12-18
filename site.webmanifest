@@ -1,0 +1,21 @@
+{
+  "name": "Chanthe Hub",
+  "short_name": "Chanthe Hub",
+  "description": "Self-hosted account coordination and official Google OAuth 2.0 API orchestration console.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/assets/logo-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

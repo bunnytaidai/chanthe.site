@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support &amp; FAQ — Chanthe Hub</title>
+  <meta name="description" content="Official support contacts, response times, and frequently asked questions for Chanthe Hub (chanthe.site).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/support/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a href="/data-deletion/"><span data-lang="en">Data Deletion</span><span data-lang="vi">Xóa dữ liệu</span></a>
+        <a class="active" href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Help Center</div>
+        <h1>Support &amp; Frequently Asked Questions</h1>
+        <p style="margin:8px 0 0;color:#475569;">
+          Need assistance with Chanthe Hub, OAuth authorization, or a privacy request? Reach out directly.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-narrow" style="display:grid;gap:28px;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Technical &amp; General Support</h3>
+            <p style="margin:8px 0 12px;">For setup, OAuth verification inquiries, or bug reports.</p>
+            <a class="btn btn-brand" href="mailto:support@chanthe.site">support@chanthe.site</a>
+            <p style="margin-top:10px;font-size:0.8rem;color:#64748b;">Typical response: 1–2 business days.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy &amp; Security</h3>
+            <p style="margin:8px 0 12px;">For data deletion, revocation help, or security disclosures.</p>
+            <a class="btn btn-outline" href="mailto:privacy@chanthe.site">privacy@chanthe.site</a>
+            <p style="margin-top:10px;font-size:0.8rem;color:#64748b;">Typical response: within 2 business days.</p>
+          </div>
+        </div>
+
+        <div class="prose" style="padding:0;">
+          <h2>Frequently Asked Questions</h2>
+
+          <h3>Why does my refresh token expire after 7 days?</h3>
+          <p>
+            When a Google Auth Platform project is in <em>Testing</em> publishing status (limited to 100
+            approved test users), Google automatically expires OAuth refresh tokens after 7 days.
+            Chanthe Hub tracks this under the <code>7_DAYS_TESTING</code> policy and displays a countdown
+            so you can re-authorize before expiration.
+          </p>
+
+          <h3>Where are my OAuth tokens stored?</h3>
+          <p>
+            In the PostgreSQL database belonging to the administrator&rsquo;s own self-hosted Chanthe Hub
+            instance. Tokens are encrypted with <code>AES-256-GCM</code> before being written to disk.
+          </p>
+
+          <h3>Does Chanthe Hub bypass 2FA or CAPTCHA?</h3>
+          <p>
+            No. Chanthe Hub strictly respects Google&rsquo;s security checks. If a session encounters a
+            sign-in prompt, two-factor authentication, or CAPTCHA, the job immediately pauses with status
+            <code>NEEDS_HUMAN_VERIFY</code>, disables automatic retry, and waits for manual human verification.
+          </p>
+
+          <h3>How do I remove Chanthe Hub from my Google account?</h3>
+          <p>
+            Follow the instructions on our <a href="/data-deletion/">Data Deletion &amp; Revocation page</a>
+            or visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>
+          &copy; 2026 Chanthe Hub (chanthe.site) ·
+          <a href="/">Home</a> ·
+          <a href="/privacy/">Privacy Policy</a> ·
+          <a href="/terms/">Terms of Service</a> ·
+          <a href="/scopes/">API Scopes</a> ·
+          <a href="/data-deletion/">Data Deletion</a> ·
+          <a href="/support/">Support</a>
+        </div>
+        <div>Chanthe Hub is independent and is not affiliated with or endorsed by Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>

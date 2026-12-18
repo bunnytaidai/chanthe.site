@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Deletion &amp; Revocation — Chanthe Hub</title>
+  <meta name="description" content="Step-by-step instructions to revoke Google OAuth access and permanently delete all account data stored by Chanthe Hub.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/data-deletion/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a class="active" href="/data-deletion/"><span data-lang="en">Data Deletion</span><span data-lang="vi">Xóa dữ liệu</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>User Control</div>
+        <h1>Data Deletion &amp; Access Revocation</h1>
+        <p style="margin:8px 0 0;color:#475569;">
+          You retain full control over your connected Google accounts and can revoke access or erase
+          stored records at any time.
+        </p>
+      </div>
+    </section>
+
+    <article class="container-narrow prose">
+      <h2>Step 1 — Revoke Access in Google Account Settings</h2>
+      <ol>
+        <li>Open <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">https://myaccount.google.com/permissions</a> while signed into your Google account.</li>
+        <li>Find <strong>Chanthe Hub</strong> under third-party apps and services with account access.</li>
+        <li>Click <strong>Delete all connections you have with Chanthe Hub</strong> and confirm.</li>
+      </ol>
+
+      <h2>Step 2 — Revoke or Delete Inside Chanthe Hub</h2>
+      <ol>
+        <li>Open the <strong>Accounts</strong> page in your Chanthe Hub console.</li>
+        <li>Click <strong>Revoke</strong> to invalidate the OAuth token remotely with Google and immediately purge stored encrypted tokens (<code>accessTokenEnc</code>, <code>refreshTokenEnc</code>, <code>idTokenEnc</code>).</li>
+        <li>Click <strong>Delete</strong> to permanently remove the account row and cascade-delete associated <code>OAuthCredential</code>, <code>Job</code>, and verification queue records from PostgreSQL.</li>
+        <li>If you also created a local browser profile directory for that account, remove <code>./data/profiles/{accountId}</code> from your host machine.</li>
+      </ol>
+
+      <h2>Step 3 — Request Assisted Deletion or Confirmation</h2>
+      <p>
+        If your account was connected by an administrator or you would like written confirmation of
+        deletion, send an email to <a href="mailto:privacy@chanthe.site">privacy@chanthe.site</a> with
+        the subject line <code>Data Deletion Request</code> and include the connected email address.
+      </p>
+      <ul>
+        <li><strong>Response timeframe:</strong> within 2 business days to acknowledge, and completed within <strong>5 business days</strong>.</li>
+        <li><strong>What is removed:</strong> encrypted OAuth credentials, cached profile metadata (name, email, avatar, last sync snapshot), job records, and any local pause screenshots linked to the account.</li>
+      </ul>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>
+          &copy; 2026 Chanthe Hub (chanthe.site) ·
+          <a href="/">Home</a> ·
+          <a href="/privacy/">Privacy Policy</a> ·
+          <a href="/terms/">Terms of Service</a> ·
+          <a href="/scopes/">API Scopes</a> ·
+          <a href="/data-deletion/">Data Deletion</a> ·
+          <a href="/support/">Support</a>
+        </div>
+        <div>Chanthe Hub is independent and is not affiliated with or endorsed by Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>

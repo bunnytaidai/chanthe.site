@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Scopes &amp; Data Transparency — Chanthe Hub</title>
+  <meta name="description" content="Detailed justification for every Google OAuth 2.0 scope requested by Chanthe Hub, explaining what data is accessed, why it is needed, and what is never accessed.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/scopes/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a class="active" href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a href="/data-deletion/"><span data-lang="en">Data Deletion</span><span data-lang="vi">Xóa dữ liệu</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>OAuth 2.0 Transparency</div>
+        <h1>Google API Scopes &amp; Justification</h1>
+        <p style="margin:8px 0 0;color:#475569;max-width:68ch;">
+          This page explains every OAuth 2.0 scope that Chanthe Hub can request, how each scope maps to
+          an explicit user-facing feature, and what operations the Application intentionally excludes.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:28px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Scope</th>
+                <th>Category</th>
+                <th>Required?</th>
+                <th>API Endpoint Used</th>
+                <th>Why Needed &amp; User-Facing Feature</th>
+                <th>Explicitly NOT Accessed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>openid</code></td>
+                <td><span class="pill pill-teal">Non-sensitive</span></td>
+                <td>Yes</td>
+                <td>Google OAuth 2.0 OpenID Connect</td>
+                <td>Completes standard OpenID Connect identity verification during account linking.</td>
+                <td>Passwords, 2FA secrets, recovery codes.</td>
+              </tr>
+              <tr>
+                <td><code>email</code></td>
+                <td><span class="pill pill-teal">Non-sensitive</span></td>
+                <td>Yes</td>
+                <td><code>oauth2.v2.userinfo.get</code></td>
+                <td>Displays and uniquely indexes the connected account&rsquo;s verified email address in the Accounts console.</td>
+                <td>Contacts list or email contents.</td>
+              </tr>
+              <tr>
+                <td><code>profile</code></td>
+                <td><span class="pill pill-teal">Non-sensitive</span></td>
+                <td>Yes</td>
+                <td><code>oauth2.v2.userinfo.get</code></td>
+                <td>Shows the account&rsquo;s display name and avatar to prevent operators from confusing connected accounts.</td>
+                <td>Birthday, phone number, gender, or physical address.</td>
+              </tr>
+              <tr>
+                <td><code>https://www.googleapis.com/auth/gmail.readonly</code></td>
+                <td><span class="pill pill-amber">Restricted · Read-only</span></td>
+                <td>Optional</td>
+                <td><code>gmail.v1.users.getProfile</code></td>
+                <td>Enriches <code>GET_MAIL_PROFILE</code> with aggregate mailbox counts (<code>messagesTotal</code>, <code>threadsTotal</code>) for status verification.</td>
+                <td>Does <strong>not</strong> send, draft, forward, label, archive, or delete emails.</td>
+              </tr>
+              <tr>
+                <td><code>script.*</code> (operator-configured)</td>
+                <td><span class="pill pill-slate">Optional</span></td>
+                <td>Only if enabled</td>
+                <td><code>script.v1.scripts.run</code></td>
+                <td>Supports <code>RUN_APPS_SCRIPT</code> when an administrator invokes an Apps Script API Executable deployed in their own Google Cloud project.</td>
+                <td>Does not create, edit, or publish scripts without user deployment.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Channel Separation Guarantee</h3>
+            <p>
+              Chanthe Hub&rsquo;s <strong>Capability Matrix</strong> explicitly labels every action as
+              either <code>API_OAUTH</code> (official Google APIs) or <code>BROWSER_WORKER</code>
+              (operator-managed isolated local profile inspection). OAuth tokens are never reused to
+              bypass security prompts, CAPTCHAs, or two-factor authentication.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Minimum Scope Configuration</h3>
+            <p>
+              Deployments that only need identity and account inventory verification can configure
+              <code>GOOGLE_OAUTH_SCOPES=openid,email,profile</code> in <code>.env</code>, requesting
+              zero restricted scopes. See our <a href="/privacy/">Privacy Policy</a> for retention and
+              encryption details.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <div>
+          &copy; 2026 Chanthe Hub (chanthe.site) ·
+          <a href="/">Home</a> ·
+          <a href="/privacy/">Privacy Policy</a> ·
+          <a href="/terms/">Terms of Service</a> ·
+          <a href="/scopes/">API Scopes</a> ·
+          <a href="/data-deletion/">Data Deletion</a> ·
+          <a href="/support/">Support</a>
+        </div>
+        <div>Chanthe Hub is independent and is not affiliated with or endorsed by Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>
