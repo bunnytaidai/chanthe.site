@@ -98,10 +98,13 @@
         </div>
 
         <div class="card">
-          <h3>Zero-Persistence Edge &amp; Google Identity Services (GIS) Security</h3>
+          <h3>Zero-Persistence Edge, CSRF State, PKCE &amp; Incremental Authorization</h3>
           <p style="margin-top:8px;">
             The HTTPS OAuth gateway at <code>https://oauth.chanthe.site</code> runs statelessly on Cloudflare Workers
-            with strict TLS/HSTS, <code>Cross-Origin-Opener-Policy: same-origin-allow-popups</code>,
+            with strict TLS/HSTS, mandatory 256-bit CSRF <code>state</code> verification, <code>PKCE (S256)</code>,
+            incremental authorization (<code>include_granted_scopes=true</code>, requesting only
+            <code>openid email profile</code> on initial sign-in and individual API scopes on demand),
+            <code>Cross-Origin-Opener-Policy: same-origin-allow-popups</code>,
             <code>Referrer-Policy: no-referrer-when-downgrade</code>, <code>Cache-Control: no-store</code>,
             and redacted query strings in edge observability logs. No OAuth access tokens, refresh tokens, or
             authorization codes are persisted on the public website or edge gateway. All tokens are stored exclusively

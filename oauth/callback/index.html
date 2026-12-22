@@ -77,16 +77,26 @@
       }
 
       if (code) {
+        var validState = Boolean(state && /^[A-Za-z0-9_-]{16,128}$/.test(state));
+        if (!validState) {
+          titleEl.textContent = 'CSRF Protection: Missing or Invalid State / Thiếu tham số state';
+          statusEl.innerHTML =
+            '<p>For security (<strong>Google OAuth 2.0 Use secure flows</strong>), this callback rejects authorization codes without a valid CSRF <code>state</code> parameter. Please restart sign-in from the official portal.</p>';
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+          return;
+        }
         var siteRedirectUri = 'https://chanthe.site/oauth/callback/';
         titleEl.textContent = 'OAuth 2.0 Authorization Received / Đã nhận mã ủy quyền';
         statusEl.innerHTML =
-          '<p>Google redirected back to <code>https://chanthe.site/oauth/callback/</code> successfully. This static page does <strong>not</strong> store or transmit your authorization code anywhere unless you click the handoff button to your own local Chanthe Hub instance.</p>';
+          '<p>Google redirected back to <code>https://chanthe.site/oauth/callback/</code> with a verified CSRF <code>state</code> parameter. This static page does <strong>not</strong> store or transmit your authorization code anywhere unless you click the handoff button to your own local Chanthe Hub instance.</p>';
         try {
           if (window.opener) {
             var targets = ['http://localhost:3000', 'http://localhost', 'https://chanthe.site'];
             for (var i = 0; i < targets.length; i++) {
               window.opener.postMessage(
-                { type: 'CHANTHE_OAUTH_CALLBACK', code: code, state: state || '', redirectUri: siteRedirectUri },
+                { type: 'CHANTHE_OAUTH_CALLBACK', code: code, state: state, redirectUri: siteRedirectUri },
                 targets[i]
               );
             }
@@ -94,7 +104,7 @@
         } catch (e) {}
         var localUrl = new URL('http://localhost:4000/api/oauth/callback');
         localUrl.searchParams.set('code', code);
-        if (state) localUrl.searchParams.set('state', state);
+        localUrl.searchParams.set('state', state);
         localUrl.searchParams.set('redirectUri', siteRedirectUri);
         actionsEl.innerHTML = '';
         var link = document.createElement('a');
@@ -115,8 +125,8 @@
       }
 
       statusEl.innerHTML =
-        '<p><strong>Endpoint status:</strong> Active HTTPS callback for Client ID <code>575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com</code>.</p>' +
-        '<p>Trạng thái: Đang hoạt động trên <code>https://chanthe.site/oauth/callback/</code> (dùng kèm cổng chính <code>https://oauth.chanthe.site/callback</code>).</p>';
+        '<p><strong>Endpoint status:</strong> Active HTTPS callback (CSRF <code>state</code> required) for Client ID <code>575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com</code>.</p>' +
+        '<p>Trạng thái: Đang hoạt động trên <code>https://chanthe.site/oauth/callback/</code> (bắt buộc tham số <code>state</code> chống CSRF; dùng kèm cổng chính <code>https://oauth.chanthe.site/callback</code>).</p>';
     })();
   </script>
 </body>
