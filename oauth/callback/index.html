@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OAuth 2.0 Callback — Chanthe Hub</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · OAuth Callback</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Overview</a>
+        <a href="/oauth/">OAuth Portal</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container-narrow">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>OAuth 2.0 HTTPS Redirect Endpoint</div>
+        <h1 id="cb-title">Chanthe Hub OAuth 2.0 Callback Ready</h1>
+        <p id="cb-desc" style="margin:8px 0 0;color:#475569;">
+          Official HTTPS Redirect URI on verified domain <code>chanthe.site</code>. No authorization codes or tokens are stored on this static page.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-narrow">
+        <div class="card">
+          <div id="cb-status" style="font-size:14px;line-height:1.7;color:#334155;">
+            Checking callback parameters&hellip;
+          </div>
+          <div id="cb-actions" class="hero-cta" style="margin-top:20px;">
+            <a class="btn btn-brand" href="https://oauth.chanthe.site/oauth/start">Sign in with Google</a>
+            <a class="btn btn-outline" href="/">Return to Homepage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <div>&copy; 2026 Chanthe Hub (<code>chanthe.site</code>) · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="mailto:support@chanthe.site">support@chanthe.site</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      var state = params.get('state');
+      var err = params.get('error');
+      var errDesc = params.get('error_description');
+      var titleEl = document.getElementById('cb-title');
+      var statusEl = document.getElementById('cb-status');
+      var actionsEl = document.getElementById('cb-actions');
+
+      if (err) {
+        titleEl.textContent = 'Google Authorization Cancelled / Đăng nhập bị hủy';
+        statusEl.textContent = 'Google returned: ' + err + (errDesc ? ' — ' + errDesc : '') + '. No data or token was saved.';
+        return;
+      }
+
+      if (code) {
+        titleEl.textContent = 'OAuth 2.0 Authorization Received / Đã nhận mã ủy quyền';
+        statusEl.innerHTML =
+          '<p>Google redirected back to <code>https://chanthe.site/oauth/callback/</code> successfully. This static page does <strong>not</strong> store or transmit your authorization code anywhere unless you click the handoff button to your own local Chanthe Hub instance.</p>';
+        var localUrl = new URL('http://localhost:4000/api/oauth/callback');
+        localUrl.searchParams.set('code', code);
+        if (state) localUrl.searchParams.set('state', state);
+        actionsEl.innerHTML = '';
+        var link = document.createElement('a');
+        link.className = 'btn btn-brand';
+        link.href = localUrl.toString();
+        link.textContent = 'Complete in Local Chanthe Hub (localhost:4000)';
+        var home = document.createElement('a');
+        home.className = 'btn btn-outline';
+        home.href = '/';
+        home.textContent = 'Return to chanthe.site';
+        actionsEl.appendChild(link);
+        actionsEl.appendChild(home);
+        // Strip sensitive query parameters from browser history immediately
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        return;
+      }
+
+      statusEl.innerHTML =
+        '<p><strong>Endpoint status:</strong> Active HTTPS callback for Client ID <code>575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com</code>.</p>' +
+        '<p>Trạng thái: Đang hoạt động trên <code>https://chanthe.site/oauth/callback/</code> (dùng kèm cổng chính <code>https://oauth.chanthe.site/callback</code>).</p>';
+    })();
+  </script>
+</body>
+</html>

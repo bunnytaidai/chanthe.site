@@ -47,7 +47,7 @@
           <span><strong>Application:</strong> Chanthe Hub (<code>gacct-hub</code>)</span>
           <span><strong>Domain:</strong> <code>chanthe.site</code></span>
           <span><strong>Effective Date:</strong> December 18, 2026</span>
-          <span><strong>Last Updated:</strong> December 18, 2026</span>
+          <span><strong>Last Updated:</strong> December 22, 2026</span>
         </div>
       </div>
     </section>
@@ -56,10 +56,10 @@
       <div class="notice-amber" data-lang="vi" style="margin-bottom:24px;">
         <strong>Bản tóm tắt tiếng Việt:</strong> Chanthe Hub chỉ truy cập dữ liệu Google khi bạn chủ động
         ủy quyền qua Google OAuth 2.0 (email, tên, ảnh đại diện; tùy chọn đọc/lọc Gmail chỉ-đọc, gửi 1–5 thư
-        nhắc mời khi bạn bấm xác nhận, hoặc chạy Apps Script). Mọi token và bản sao lưu phiên đều được mã hóa
-        <code>AES-256-GCM</code> trên hạ tầng tự lưu trữ của quản trị viên. Chúng tôi không bán dữ liệu,
-        không quảng cáo, và không dùng dữ liệu Google để huấn luyện AI/ML. Bản tiếng Anh đầy đủ bên dưới là
-        văn bản pháp lý chính thức dùng cho xác minh Google OAuth.
+        nhắc mời khi bạn bấm xác nhận, hoặc chạy Apps Script). Cổng callback HTTPS tại
+        <code>https://oauth.chanthe.site/callback</code> hoạt động phi trạng thái (stateless), không lưu token
+        hay mã ủy quyền. Mọi token đều được mã hóa <code>AES-256-GCM</code> trên hạ tầng tự lưu trữ của quản
+        trị viên. Chúng tôi không bán dữ liệu, không quảng cáo, và không dùng dữ liệu Google để huấn luyện AI/ML.
       </div>
 
       <p>
@@ -84,9 +84,11 @@
         Chanthe Hub is a self-hosted account coordination console. When deployed on an operator&rsquo;s
         own machine or private server, all connected account records, encrypted OAuth tokens, job
         history, and audit logs are stored directly in the operator&rsquo;s own PostgreSQL and Redis
-        instances. The static website at <code>https://chanthe.site</code> provides documentation,
-        brand verification, and support contact links only; it does not set advertising cookies, run
-        third-party tracking pixels, or collect personal Google account data.
+        instances. The public website at <code>https://chanthe.site</code> and the stateless HTTPS OAuth
+        2.0 edge callback gateway at <code>https://oauth.chanthe.site/callback</code> provide official
+        documentation, brand verification, and CSRF-checked OAuth callback handoff only; they do not set
+        advertising cookies, persist OAuth tokens or authorization codes, log query strings containing
+        authorization codes, or run third-party tracking pixels.
       </p>
 
       <h2>2. Information We Access and Collect</h2>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google OAuth 2.0 Sign-In Portal — Chanthe Hub</title>
+  <meta name="description" content="Official Google OAuth 2.0 authorization portal and verified endpoints for Chanthe Hub on chanthe.site.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://chanthe.site/oauth/">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
+        <a class="active" href="/oauth/"><span data-lang="en">OAuth Sign-In</span><span data-lang="vi">Đăng nhập OAuth</span></a>
+        <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
+        <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
+        <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
+        <a href="/support/"><span data-lang="en">Support</span><span data-lang="vi">Hỗ trợ</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Google Auth Platform · Public OAuth 2.0</div>
+        <h1 data-lang="en">Sign in with Google &amp; Verified OAuth Endpoints</h1>
+        <h1 data-lang="vi">Đăng nhập Google &amp; Điểm cuối OAuth 2.0 chính thức</h1>
+        <p style="margin:8px 0 0;color:#475569;max-width:72ch;" data-lang="en">
+          Use the official <strong>Chanthe Hub</strong> OAuth 2.0 flow below to verify basic Google identity
+          (<code>openid</code>, <code>email</code>, <code>profile</code>) through our stateless Cloudflare Edge
+          HTTPS callback on verified domain <code>chanthe.site</code>.
+        </p>
+        <p style="margin:8px 0 0;color:#475569;max-width:72ch;" data-lang="vi">
+          Sử dụng luồng <strong>Chanthe Hub</strong> OAuth 2.0 chính thức bên dưới để xác thực tài khoản Google
+          (<code>openid</code>, <code>email</code>, <code>profile</code>) qua cổng callback HTTPS trên tên miền đã xác minh <code>chanthe.site</code>.
+        </p>
+        <div class="hero-cta" style="margin-top:20px;">
+          <a class="btn btn-brand" href="https://oauth.chanthe.site/oauth/start">
+            <span data-lang="en">Sign in with Google (HTTPS Gateway)</span>
+            <span data-lang="vi">Đăng nhập bằng Google (Cổng HTTPS)</span>
+          </a>
+          <a class="btn btn-outline" href="https://oauth.chanthe.site/health" target="_blank" rel="noopener noreferrer">
+            <span data-lang="en">Check Gateway Health</span>
+            <span data-lang="vi">Kiểm tra trạng thái cổng OAuth</span>
+          </a>
+          <a class="btn btn-outline" href="/privacy/">
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="vi">Chính sách bảo mật</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="display:grid;gap:24px;">
+        <div class="grid-2">
+          <div class="card">
+            <h3>Official OAuth 2.0 Client Configuration</h3>
+            <p style="margin-top:10px;line-height:1.8;">
+              <strong>Application Name:</strong> Chanthe Hub<br>
+              <strong>Verified Domain:</strong> <code>chanthe.site</code><br>
+              <strong>Client ID:</strong><br>
+              <code style="word-break:break-all;">575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com</code><br>
+              <strong>Default Public Scopes:</strong> <code>openid</code>, <code>email</code>, <code>profile</code><br>
+              <strong>Discovery Metadata:</strong> <a href="https://oauth.chanthe.site/.well-known/oauth-client.json" target="_blank" rel="noopener noreferrer"><code>https://oauth.chanthe.site/.well-known/oauth-client.json</code></a>
+            </p>
+          </div>
+          <div class="card">
+            <h3>Authorized Origins &amp; Redirect URIs</h3>
+            <p style="margin-top:10px;line-height:1.8;">
+              <strong>Authorized JavaScript origins:</strong><br>
+              <code>https://chanthe.site</code><br>
+              <code>https://www.chanthe.site</code><br>
+              <code>https://oauth.chanthe.site</code><br><br>
+              <strong>Authorized redirect URIs:</strong><br>
+              <code>https://oauth.chanthe.site/callback</code><br>
+              <code>https://chanthe.site/oauth/callback/</code>
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Zero-Persistence Edge Security</h3>
+          <p style="margin-top:8px;">
+            The HTTPS OAuth gateway at <code>https://oauth.chanthe.site</code> runs statelessly on Cloudflare Workers
+            with strict TLS/HSTS, <code>Referrer-Policy: no-referrer</code>, <code>Cache-Control: no-store</code>,
+            and redacted query strings in edge observability logs. No OAuth access tokens, refresh tokens, or
+            authorization codes are persisted on the public website or edge gateway. All tokens are stored exclusively
+            inside the operator&rsquo;s own self-hosted Chanthe Hub vault encrypted with <code>AES-256-GCM</code>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:0;padding-top:0;">
+        <div>&copy; 2026 Chanthe Hub (<code>chanthe.site</code>) · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/scopes/">Scopes</a> · <a href="mailto:support@chanthe.site">support@chanthe.site</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/i18n.js"></script>
+</body>
+</html>
