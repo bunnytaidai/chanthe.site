@@ -77,12 +77,25 @@
       }
 
       if (code) {
+        var siteRedirectUri = 'https://chanthe.site/oauth/callback/';
         titleEl.textContent = 'OAuth 2.0 Authorization Received / Đã nhận mã ủy quyền';
         statusEl.innerHTML =
           '<p>Google redirected back to <code>https://chanthe.site/oauth/callback/</code> successfully. This static page does <strong>not</strong> store or transmit your authorization code anywhere unless you click the handoff button to your own local Chanthe Hub instance.</p>';
+        try {
+          if (window.opener) {
+            var targets = ['http://localhost:3000', 'http://localhost', 'https://chanthe.site'];
+            for (var i = 0; i < targets.length; i++) {
+              window.opener.postMessage(
+                { type: 'CHANTHE_OAUTH_CALLBACK', code: code, state: state || '', redirectUri: siteRedirectUri },
+                targets[i]
+              );
+            }
+          }
+        } catch (e) {}
         var localUrl = new URL('http://localhost:4000/api/oauth/callback');
         localUrl.searchParams.set('code', code);
         if (state) localUrl.searchParams.set('state', state);
+        localUrl.searchParams.set('redirectUri', siteRedirectUri);
         actionsEl.innerHTML = '';
         var link = document.createElement('a');
         link.className = 'btn btn-brand';

@@ -87,19 +87,22 @@
               <strong>Authorized JavaScript origins:</strong><br>
               <code>https://chanthe.site</code><br>
               <code>https://www.chanthe.site</code><br>
-              <code>https://oauth.chanthe.site</code><br><br>
+              <code>https://oauth.chanthe.site</code><br>
+              <code>http://localhost</code> &amp; <code>http://localhost:3000</code> <em>(local self-hosted)</em><br><br>
               <strong>Authorized redirect URIs:</strong><br>
               <code>https://oauth.chanthe.site/callback</code><br>
-              <code>https://chanthe.site/oauth/callback/</code>
+              <code>https://chanthe.site/oauth/callback/</code><br>
+              <code>https://developers.google.com/oauthplayground</code>
             </p>
           </div>
         </div>
 
         <div class="card">
-          <h3>Zero-Persistence Edge Security</h3>
+          <h3>Zero-Persistence Edge &amp; Google Identity Services (GIS) Security</h3>
           <p style="margin-top:8px;">
             The HTTPS OAuth gateway at <code>https://oauth.chanthe.site</code> runs statelessly on Cloudflare Workers
-            with strict TLS/HSTS, <code>Referrer-Policy: no-referrer</code>, <code>Cache-Control: no-store</code>,
+            with strict TLS/HSTS, <code>Cross-Origin-Opener-Policy: same-origin-allow-popups</code>,
+            <code>Referrer-Policy: no-referrer-when-downgrade</code>, <code>Cache-Control: no-store</code>,
             and redacted query strings in edge observability logs. No OAuth access tokens, refresh tokens, or
             authorization codes are persisted on the public website or edge gateway. All tokens are stored exclusively
             inside the operator&rsquo;s own self-hosted Chanthe Hub vault encrypted with <code>AES-256-GCM</code>.
