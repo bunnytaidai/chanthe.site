@@ -23,6 +23,8 @@
   } catch (_) {}
   if (saved === 'vi') {
     applyLang('vi');
+  } else if (saved === 'en') {
+    applyLang('en');
   }
 
   document.addEventListener('click', function (e) {

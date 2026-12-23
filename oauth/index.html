@@ -1,26 +1,48 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi" class="lang-vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Google OAuth 2.0 Sign-In Portal — Chanthe Hub</title>
-  <meta name="description" content="Official Google OAuth 2.0 authorization portal and verified endpoints for Chanthe Hub on chanthe.site.">
+  <title>OAuth 2.0 Studio &amp; Google Account Control Panel — Chanthe Hub (chanthe.site)</title>
+  <meta name="description" content="Official Google OAuth 2.0 control panel, all 6 OAuth 2.0 scenarios, live GIS + gapi.client sign-in tester, and verified endpoints for Chanthe Hub on chanthe.site.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://chanthe.site/oauth/">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="icon" type="image/png" sizes="120x120" href="/assets/logo-120.png">
   <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .studio-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; }
+    .pill-blue { background:#eef2ff; color:#3730a3; border-color:#c7d2fe; }
+    .pill-amber { background:#fffbeb; color:#92400e; border-color:#fde68a; }
+    .field-label { display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:6px; }
+    .field-input, .field-select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:10px; font-size:13px; background:#fff; color:#0f172a; box-sizing:border-box; }
+    .field-input.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; }
+    .copy-row { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; font-family:ui-monospace,monospace; font-size:12px; margin-bottom:6px; }
+    .copy-btn { border:1px solid #cbd5e1; background:#fff; color:#334155; border-radius:7px; padding:4px 9px; font-size:11px; font-weight:600; cursor:pointer; }
+    .copy-btn:hover { background:#eef2ff; border-color:#818cf8; color:#3730a3; }
+    .status-box { margin-top:14px; padding:14px; border-radius:12px; border:1px solid #e2e8f0; background:#f8fafc; font-size:13px; line-height:1.6; }
+    .status-box.ok { border-color:#a7f3d0; background:#ecfdf5; color:#065f46; }
+    .status-box.err { border-color:#fecdd3; background:#fff1f2; color:#9f1239; }
+    .scenario-card h4 { margin:8px 0 6px; font-size:15px; color:#0f172a; }
+    .scenario-card p { margin:0; font-size:13px; color:#475569; line-height:1.6; }
+    .limits-bar { display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); margin-top:14px; }
+    .limit-item { padding:12px; border-radius:12px; background:#0f172a; color:#f8fafc; }
+    .limit-item small { display:block; color:#94a3b8; font-size:11px; }
+    .limit-item strong { font-size:16px; color:#34d399; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/">
         <img src="/assets/logo-120.png" alt="Chanthe Hub logo" width="34" height="34">
-        <span>Chanthe Hub<span class="brand-sub">chanthe.site · gacct-hub</span></span>
+        <span>Chanthe Hub<span class="brand-sub">chanthe.site · OAuth 2.0 Studio</span></span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="/"><span data-lang="en">Overview</span><span data-lang="vi">Tổng quan</span></a>
-        <a class="active" href="/oauth/"><span data-lang="en">OAuth Sign-In</span><span data-lang="vi">Đăng nhập OAuth</span></a>
+        <a class="active" href="/oauth/"><span data-lang="en">OAuth 2.0 Studio</span><span data-lang="vi">Bảng điều khiển OAuth</span></a>
         <a href="/scopes/"><span data-lang="en">API Scopes</span><span data-lang="vi">Quyền API</span></a>
         <a href="/privacy/"><span data-lang="en">Privacy Policy</span><span data-lang="vi">Chính sách bảo mật</span></a>
         <a href="/terms/"><span data-lang="en">Terms of Service</span><span data-lang="vi">Điều khoản</span></a>
@@ -28,8 +50,8 @@
       </nav>
       <div class="header-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="vi" aria-pressed="false">VI</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-set-lang="vi" aria-pressed="true">VI</button>
         </div>
       </div>
     </div>
@@ -38,77 +60,188 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <div class="eyebrow"><span class="eyebrow-dot"></span>Google Auth Platform · Public OAuth 2.0</div>
-        <h1 data-lang="en">Sign in with Google &amp; Verified OAuth Endpoints</h1>
-        <h1 data-lang="vi">Đăng nhập Google &amp; Điểm cuối OAuth 2.0 chính thức</h1>
-        <p style="margin:8px 0 0;color:#475569;max-width:72ch;" data-lang="en">
-          Use the official <strong>Chanthe Hub</strong> OAuth 2.0 flow below to verify basic Google identity
-          (<code>openid</code>, <code>email</code>, <code>profile</code>) through our stateless Cloudflare Edge
-          HTTPS callback on verified domain <code>chanthe.site</code>.
+        <div class="eyebrow"><span class="eyebrow-dot"></span>Google Auth Platform · Verified Domain chanthe.site · 6 OAuth 2.0 Flows</div>
+        <h1 data-lang="vi">Bảng điều khiển OAuth 2.0 &amp; Kết nối tài khoản Google (chanthe.site)</h1>
+        <h1 data-lang="en">Google OAuth 2.0 Control Panel &amp; Account Connect Studio (chanthe.site)</h1>
+        <p style="margin:8px 0 0;color:#475569;max-width:76ch;" data-lang="vi">
+          Công cụ cấu hình và kiểm thử trực tiếp <strong>đầy đủ 6 loại Google OAuth 2.0</strong> trên tên miền đã xác minh
+          <code>chanthe.site</code> (Google Identity Services <code>GIS</code>, <code>gapi.client</code>, Web Server PKCE S256,
+          Desktop Loopback, TV/Device RFC 8628 &amp; Service Account JWT). Website tĩnh này <strong>không lưu trữ token</strong>;
+          mọi kết nối tài khoản đều gửi trực tiếp về kho <strong>Chanthe Hub tự host</strong> (mã hóa <code>AES-256-GCM</code>).
         </p>
-        <p style="margin:8px 0 0;color:#475569;max-width:72ch;" data-lang="vi">
-          Sử dụng luồng <strong>Chanthe Hub</strong> OAuth 2.0 chính thức bên dưới để xác thực tài khoản Google
-          (<code>openid</code>, <code>email</code>, <code>profile</code>) qua cổng callback HTTPS trên tên miền đã xác minh <code>chanthe.site</code>.
+        <p style="margin:8px 0 0;color:#475569;max-width:76ch;" data-lang="en">
+          Interactive configuration and live sign-in portal covering <strong>all 6 official Google OAuth 2.0 scenarios</strong>
+          on verified domain <code>chanthe.site</code> (GIS + <code>gapi.client</code>, Web Server PKCE S256, Installed/Desktop Loopback,
+          Limited-Input Device Flow RFC 8628, Service Account JWT, and Token Lifecycle). Zero server-side token storage on this static portal.
         </p>
+
         <div class="hero-cta" style="margin-top:20px;">
           <a class="btn btn-brand" href="https://oauth.chanthe.site/oauth/start">
-            <span data-lang="en">Sign in with Google (HTTPS Gateway)</span>
-            <span data-lang="vi">Đăng nhập bằng Google (Cổng HTTPS)</span>
+            <span data-lang="vi">Đăng nhập 1 chạm qua Cổng HTTPS (oauth.chanthe.site)</span>
+            <span data-lang="en">1-Click Sign in via HTTPS Gateway (oauth.chanthe.site)</span>
+          </a>
+          <a class="btn btn-outline" href="#live-tool">
+            <span data-lang="vi">Mở công cụ cấu hình &amp; lưu tài khoản Google</span>
+            <span data-lang="en">Open Live OAuth &amp; Account Connect Tool</span>
           </a>
           <a class="btn btn-outline" href="https://oauth.chanthe.site/health" target="_blank" rel="noopener noreferrer">
-            <span data-lang="en">Check Gateway Health</span>
-            <span data-lang="vi">Kiểm tra trạng thái cổng OAuth</span>
+            <span data-lang="vi">Trạng thái Gateway</span>
+            <span data-lang="en">Gateway Health</span>
           </a>
-          <a class="btn btn-outline" href="/privacy/">
-            <span data-lang="en">Privacy Policy</span>
-            <span data-lang="vi">Chính sách bảo mật</span>
-          </a>
+        </div>
+
+        <div class="limits-bar">
+          <div class="limit-item"><small>Authorization Code</small><strong>≤ 256 bytes</strong></div>
+          <div class="limit-item"><small>Access Token</small><strong>≤ 2,048 bytes</strong></div>
+          <div class="limit-item"><small>Refresh Token</small><strong>≤ 512 bytes</strong></div>
+          <div class="limit-item"><small>Giới hạn Refresh / User / Client</small><strong>100 tokens</strong></div>
+          <div class="limit-item"><small>Chế độ Testing (External)</small><strong>7 ngày</strong></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- INTERACTIVE CONTROL PANEL TOOL -->
+    <section id="live-tool" class="section">
       <div class="container" style="display:grid;gap:24px;">
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <span class="pill">Zero-Persistence · Client-side GIS + gapi.client</span>
+              <h2 style="margin:8px 0 4px;" data-lang="vi">Công cụ kết nối &amp; cấu hình lưu tài khoản Google ngay trên chanthe.site</h2>
+              <h2 style="margin:8px 0 4px;" data-lang="en">Live Google OAuth 2.0 Sign-In &amp; Account Handoff Tool</h2>
+            </div>
+            <a class="btn btn-outline" href="https://oauth.chanthe.site/.well-known/oauth-client.json" target="_blank" rel="noopener noreferrer">
+              .well-known/oauth-client.json
+            </a>
+          </div>
+
+          <div class="grid-2" style="margin-top:18px;">
+            <div>
+              <label class="field-label" for="clientSelect">1. Chọn OAuth 2.0 Web Client ID (Project composite-haiku-518008-n0)</label>
+              <select id="clientSelect" class="field-select">
+                <option value="575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com">
+                  Client chính (ehc73e… · Gateway HTTPS + chanthe.site)
+                </option>
+                <option value="575930273176-s5f5h8ol5g96tq9amq9vsfkjhe4p4pk5.apps.googleusercontent.com">
+                  Client Web phụ (s5f5h8… · chanthe.site + localhost)
+                </option>
+              </select>
+
+              <label class="field-label" for="customClientId" style="margin-top:12px;">Hoặc nhập Client ID tùy chỉnh</label>
+              <input id="customClientId" class="field-input mono" type="text" value="575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com">
+
+              <label class="field-label" for="scopePreset" style="margin-top:12px;">2. Chọn bộ quyền (Scopes OAuth 2.0)</label>
+              <select id="scopePreset" class="field-select">
+                <option value="openid email profile">Cơ bản công khai (openid · email · profile)</option>
+                <option value="openid email profile https://www.googleapis.com/auth/drive.metadata.readonly https://www.googleapis.com/auth/calendar.readonly https://www.googleapis.com/auth/tasks.readonly">
+                  Chuẩn miễn phí (Profile + Drive Metadata + Calendar + Tasks)
+                </option>
+                <option value="openid email profile https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/drive.metadata.readonly https://www.googleapis.com/auth/contacts.readonly">
+                  Đầy đủ (Profile + Gmail Readonly + Drive + Contacts)
+                </option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="loginHint">3. Gợi ý email Google (login_hint — tùy chọn)</label>
+              <input id="loginHint" class="field-input" type="email" placeholder="ten-cua-ban@gmail.com">
+
+              <label class="field-label" for="hubApiUrl" style="margin-top:12px;">4. Địa chỉ Chanthe Hub tự host để lưu tài khoản (AES-256-GCM)</label>
+              <input id="hubApiUrl" class="field-input mono" type="url" value="http://localhost:4000">
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-brand" id="btnGisToken">
+                  Đăng nhập GIS Token + Kiểm tra Profile (gapi)
+                </button>
+                <button type="button" class="btn btn-outline" id="btnGisCode">
+                  Lấy Authorization Code (GIS Popup → Lưu Refresh Token)
+                </button>
+                <button type="button" class="btn btn-outline" id="btnGatewayStart">
+                  Mở luồng Gateway PKCE S256
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="liveStatus" class="status-box">
+            <strong>Sẵn sàng:</strong> Chọn Client ID &amp; Scopes rồi bấm nút bên trên. Khi đăng nhập thành công, bạn có thể kiểm tra hồ sơ Google, kiểm tra <code>tokeninfo</code> và bấm <strong>Gửi lưu vào Chanthe Hub</strong> hoặc sao chép lệnh API.
+          </div>
+
+          <div id="resultActions" style="display:none;margin-top:12px;" class="btn-row">
+            <button type="button" class="btn btn-brand" id="btnSaveToLocalHub">Lưu trực tiếp vào Chanthe Hub cục bộ (AES-256-GCM)</button>
+            <button type="button" class="btn btn-outline" id="btnCopyJson">Sao chép JSON cấu hình an toàn</button>
+            <button type="button" class="btn btn-outline" id="btnClearMemory">Xóa token khỏi bộ nhớ trang</button>
+          </div>
+        </div>
+
+        <!-- ALL 6 OFFICIAL GOOGLE OAUTH 2.0 SCENARIOS -->
+        <div class="card">
+          <span class="pill pill-blue">Google Developers · OAuth 2.0 Official Matrix</span>
+          <h2 style="margin:8px 0 14px;">Đầy đủ 6 loại cấu hình Google OAuth 2.0 được hỗ trợ trên Chanthe Hub</h2>
+          <div class="studio-grid">
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill">1 · Web Server</span>
+              <h4>Ứng dụng Web Server (PKCE S256 + Offline)</h4>
+              <p>Trao đổi <code>authorization_code</code> tại backend <code>https://oauth.chanthe.site/callback</code> hoặc <code>http://localhost:4000/api/oauth/callback</code>, hỗ trợ <code>access_type=offline</code>, <code>include_granted_scopes=true</code> và phát hiện lỗi phiên GCP <code>invalid_rapt</code>.</p>
+            </div>
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill">2 · Client-side JS</span>
+              <h4>JavaScript trình duyệt (GIS + gapi.client)</h4>
+              <p>Dùng <code>accounts.google.com/gsi/client</code> cùng <code>apis.google.com/js/api.js</code>, bật chuẩn <code>COOP: same-origin-allow-popups</code> để chạy popup ngay trên <code>https://chanthe.site</code> và <code>http://localhost:3000</code>.</p>
+            </div>
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill pill-blue">3 · Desktop / Mobile / Ext</span>
+              <h4>Ứng dụng cài đặt, Android, iOS &amp; Chrome Ext</h4>
+              <p>Hỗ trợ chuẩn Loopback IP <code>http://127.0.0.1:53682/oauth2callback</code> + <code>PKCE S256</code> (RFC 8252), đồng bộ lưu trữ Android Package/SHA-1, iOS Bundle ID và Chrome Extension Client ID.</p>
+            </div>
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill pill-amber">4 · TV &amp; Limited Input</span>
+              <h4>Thiết bị hạn chế đầu vào / CLI (RFC 8628)</h4>
+              <p>Gọi <code>oauth2.googleapis.com/device/code</code> sinh mã <code>user_code</code> để nhập tại <code>https://www.google.com/device</code>, tự động thăm dò (<code>polling</code>) và mã hóa lưu tài khoản khi phê duyệt.</p>
+            </div>
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill pill-blue">5 · Server-to-Server</span>
+              <h4>Service Account (JWT RS256 · DWD)</h4>
+              <p>Ký JWT <code>RS256</code> theo chuẩn <code>urn:ietf:params:oauth:grant-type:jwt-bearer</code>, hỗ trợ Google Workspace Domain-Wide Delegation (<code>sub</code>). Khóa riêng <code>private_key</code> mã hóa hoàn toàn bằng <code>AES-256-GCM</code>.</p>
+            </div>
+            <div class="card scenario-card" style="background:#f8fafc;">
+              <span class="pill">6 · Token Lifecycle</span>
+              <h4>Token Inspector, Ủy quyền gia tăng &amp; Revoke</h4>
+              <p>Kiểm tra trực tiếp <code>oauth2.googleapis.com/tokeninfo</code>, đo kích thước token (256B/2048B/512B), đối chiếu scopes thực cấp, xin thêm quyền gia tăng và thu hồi token tức thì.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERIFIED ORIGINS & REDIRECT URIS WITH COPY -->
         <div class="grid-2">
           <div class="card">
-            <h3>Official OAuth 2.0 Client Configuration</h3>
-            <p style="margin-top:10px;line-height:1.8;">
-              <strong>Application Name:</strong> Chanthe Hub<br>
-              <strong>Verified Domain:</strong> <code>chanthe.site</code><br>
-              <strong>Client ID:</strong><br>
-              <code style="word-break:break-all;">575930273176-ehc73emusadtluqefff3mk0l5o4leufo.apps.googleusercontent.com</code><br>
-              <strong>Default Public Scopes:</strong> <code>openid</code>, <code>email</code>, <code>profile</code><br>
-              <strong>Discovery Metadata:</strong> <a href="https://oauth.chanthe.site/.well-known/oauth-client.json" target="_blank" rel="noopener noreferrer"><code>https://oauth.chanthe.site/.well-known/oauth-client.json</code></a>
-            </p>
+            <h3>Authorized JavaScript Origins (Sao chép 1 chạm)</h3>
+            <div style="margin-top:12px;">
+              <div class="copy-row"><span>https://chanthe.site</span><button type="button" class="copy-btn" data-copy="https://chanthe.site">Copy</button></div>
+              <div class="copy-row"><span>https://www.chanthe.site</span><button type="button" class="copy-btn" data-copy="https://www.chanthe.site">Copy</button></div>
+              <div class="copy-row"><span>https://oauth.chanthe.site</span><button type="button" class="copy-btn" data-copy="https://oauth.chanthe.site">Copy</button></div>
+              <div class="copy-row"><span>http://localhost</span><button type="button" class="copy-btn" data-copy="http://localhost">Copy</button></div>
+              <div class="copy-row"><span>http://localhost:3000</span><button type="button" class="copy-btn" data-copy="http://localhost:3000">Copy</button></div>
+            </div>
           </div>
           <div class="card">
-            <h3>Authorized Origins &amp; Redirect URIs</h3>
-            <p style="margin-top:10px;line-height:1.8;">
-              <strong>Authorized JavaScript origins:</strong><br>
-              <code>https://chanthe.site</code><br>
-              <code>https://www.chanthe.site</code><br>
-              <code>https://oauth.chanthe.site</code><br>
-              <code>http://localhost</code> &amp; <code>http://localhost:3000</code> <em>(local self-hosted)</em><br><br>
-              <strong>Authorized redirect URIs:</strong><br>
-              <code>https://oauth.chanthe.site/callback</code><br>
-              <code>https://chanthe.site/oauth/callback/</code><br>
-              <code>https://developers.google.com/oauthplayground</code>
-            </p>
+            <h3>Authorized Redirect URIs (Sao chép 1 chạm)</h3>
+            <div style="margin-top:12px;">
+              <div class="copy-row"><span>https://oauth.chanthe.site/callback</span><button type="button" class="copy-btn" data-copy="https://oauth.chanthe.site/callback">Copy</button></div>
+              <div class="copy-row"><span>https://chanthe.site/oauth/callback/</span><button type="button" class="copy-btn" data-copy="https://chanthe.site/oauth/callback/">Copy</button></div>
+              <div class="copy-row"><span>http://localhost:4000/api/oauth/callback</span><button type="button" class="copy-btn" data-copy="http://localhost:4000/api/oauth/callback">Copy</button></div>
+              <div class="copy-row"><span>http://localhost:3000/api/oauth/callback</span><button type="button" class="copy-btn" data-copy="http://localhost:3000/api/oauth/callback">Copy</button></div>
+              <div class="copy-row"><span>https://developers.google.com/oauthplayground</span><button type="button" class="copy-btn" data-copy="https://developers.google.com/oauthplayground">Copy</button></div>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <h3>Zero-Persistence Edge, CSRF State, PKCE &amp; Incremental Authorization</h3>
+          <h3>Zero-Persistence Edge &amp; Security Notice</h3>
           <p style="margin-top:8px;">
-            The HTTPS OAuth gateway at <code>https://oauth.chanthe.site</code> runs statelessly on Cloudflare Workers
-            with strict TLS/HSTS, mandatory 256-bit CSRF <code>state</code> verification, <code>PKCE (S256)</code>,
-            incremental authorization (<code>include_granted_scopes=true</code>, requesting only
-            <code>openid email profile</code> on initial sign-in and individual API scopes on demand),
-            <code>Cross-Origin-Opener-Policy: same-origin-allow-popups</code>,
-            <code>Referrer-Policy: no-referrer-when-downgrade</code>, <code>Cache-Control: no-store</code>,
-            and redacted query strings in edge observability logs. No OAuth access tokens, refresh tokens, or
-            authorization codes are persisted on the public website or edge gateway. All tokens are stored exclusively
-            inside the operator&rsquo;s own self-hosted Chanthe Hub vault encrypted with <code>AES-256-GCM</code>.
+            Cổng OAuth tại <code>https://chanthe.site/oauth/</code> và <code>https://oauth.chanthe.site</code> hoạt động hoàn toàn không trạng thái
+            (stateless), bật <code>Cross-Origin-Opener-Policy: same-origin-allow-popups</code>, <code>Cache-Control: no-store</code> và không bao giờ lưu trữ
+            token hay mã ủy quyền trên máy chủ công cộng. Toàn bộ secret được mã hóa <code>AES-256-GCM</code> riêng trên hệ thống Chanthe Hub do người vận hành tự quản lý.
           </p>
         </div>
       </div>
@@ -122,6 +255,215 @@
       </div>
     </div>
   </footer>
+
   <script src="/js/i18n.js"></script>
+  <script>
+    (function () {
+      const clientSelect = document.getElementById('clientSelect');
+      const customClientId = document.getElementById('customClientId');
+      const scopePreset = document.getElementById('scopePreset');
+      const loginHint = document.getElementById('loginHint');
+      const hubApiUrl = document.getElementById('hubApiUrl');
+      const liveStatus = document.getElementById('liveStatus');
+      const resultActions = document.getElementById('resultActions');
+
+      let lastCapture = null;
+
+      clientSelect.addEventListener('change', function () {
+        customClientId.value = clientSelect.value;
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const val = btn.getAttribute('data-copy');
+          navigator.clipboard.writeText(val).then(function () {
+            const old = btn.textContent;
+            btn.textContent = 'Đã copy!';
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          });
+        });
+      });
+
+      function setStatus(html, tone) {
+        liveStatus.className = 'status-box' + (tone ? ' ' + tone : '');
+        liveStatus.innerHTML = html;
+      }
+
+      function loadScriptOnce(src, checkFn) {
+        return new Promise(function (resolve, reject) {
+          if (checkFn()) return resolve();
+          const existing = document.querySelector('script[src="' + src + '"]');
+          if (existing) {
+            existing.addEventListener('load', function () { checkFn() ? resolve() : reject(new Error('Script loaded without namespace')); }, { once: true });
+            existing.addEventListener('error', function () { reject(new Error('Không tải được ' + src)); }, { once: true });
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.defer = true;
+          s.onload = function () { checkFn() ? resolve() : reject(new Error('Script loaded without namespace')); };
+          s.onerror = function () { reject(new Error('Không thể tải ' + src)); };
+          document.head.appendChild(s);
+        });
+      }
+
+      document.getElementById('btnGatewayStart').addEventListener('click', function () {
+        const scopes = encodeURIComponent(scopePreset.value);
+        const hint = loginHint.value.trim() ? '&login_hint=' + encodeURIComponent(loginHint.value.trim()) : '';
+        window.open('https://oauth.chanthe.site/oauth/start?scope=' + scopes + hint, '_blank', 'noopener,noreferrer');
+      });
+
+      document.getElementById('btnGisToken').addEventListener('click', async function () {
+        const cid = customClientId.value.trim();
+        if (!cid) return setStatus('<strong>Thiếu Client ID:</strong> Hãy nhập OAuth Web Client ID.', 'err');
+        setStatus('Đang tải Google Identity Services (GIS) &amp; gapi.client…', '');
+        try {
+          await loadScriptOnce('https://accounts.google.com/gsi/client', function () {
+            return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
+          });
+          const client = window.google.accounts.oauth2.initTokenClient({
+            client_id: cid,
+            scope: scopePreset.value,
+            hint: loginHint.value.trim() || undefined,
+            include_granted_scopes: true,
+            callback: async function (resp) {
+              if (resp.error || !resp.access_token) {
+                setStatus('<strong>Google từ chối:</strong> ' + (resp.error_description || resp.error || 'Không có access_token'), 'err');
+                return;
+              }
+              let email = loginHint.value.trim() || '(chưa đọc được email)';
+              let name = '';
+              try {
+                const uiRes = await fetch('https://www.googleapis.com/oauth2/v2/userinfo', {
+                  headers: { Authorization: 'Bearer ' + resp.access_token }
+                });
+                if (uiRes.ok) {
+                  const ui = await uiRes.json();
+                  email = ui.email || email;
+                  name = ui.name || '';
+                }
+              } catch (_) {}
+              lastCapture = {
+                flow: 'gis_token',
+                email: email,
+                accessToken: resp.access_token,
+                expiresIn: resp.expires_in,
+                scopes: (resp.scope || scopePreset.value).split(/\s+/).filter(Boolean),
+              };
+              resultActions.style.display = 'flex';
+              setStatus(
+                '<strong>Đăng nhập GIS thành công trên chanthe.site!</strong><br>' +
+                'Tài khoản: <code>' + email + '</code>' + (name ? ' (' + name + ')' : '') + '<br>' +
+                'Scopes đã cấp: <code>' + lastCapture.scopes.length + '</code> · Hết hạn sau ~<code>' + (resp.expires_in || 3600) + 's</code>.<br>' +
+                'Bấm <strong>Lưu trực tiếp vào Chanthe Hub cục bộ</strong> bên dưới để mã hóa AES-256-GCM vào kho PostgreSQL.',
+                'ok'
+              );
+            },
+            error_callback: function (err) {
+              setStatus('<strong>Lỗi popup GIS:</strong> ' + (err.message || err.type || 'Popup bị đóng hoặc chặn'), 'err');
+            }
+          });
+          client.requestAccessToken({ prompt: 'consent' });
+        } catch (e) {
+          setStatus('<strong>Lỗi nạp GIS:</strong> ' + (e.message || e), 'err');
+        }
+      });
+
+      document.getElementById('btnGisCode').addEventListener('click', async function () {
+        const cid = customClientId.value.trim();
+        if (!cid) return setStatus('<strong>Thiếu Client ID:</strong> Hãy nhập OAuth Web Client ID.', 'err');
+        setStatus('Đang mở popup GIS Code Client (postmessage) để xin Refresh Token…', '');
+        try {
+          await loadScriptOnce('https://accounts.google.com/gsi/client', function () {
+            return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
+          });
+          const client = window.google.accounts.oauth2.initCodeClient({
+            client_id: cid,
+            scope: scopePreset.value,
+            ux_mode: 'popup',
+            hint: loginHint.value.trim() || undefined,
+            include_granted_scopes: true,
+            callback: function (resp) {
+              if (resp.error || !resp.code) {
+                setStatus('<strong>Google từ chối:</strong> ' + (resp.error_description || resp.error || 'Không có code'), 'err');
+                return;
+              }
+              lastCapture = {
+                flow: 'gis_code',
+                code: resp.code,
+                redirectUri: 'postmessage',
+                email: loginHint.value.trim() || undefined,
+                scopes: (resp.scope || scopePreset.value).split(/\s+/).filter(Boolean),
+              };
+              resultActions.style.display = 'flex';
+              setStatus(
+                '<strong>Đã nhận Authorization Code hợp lệ từ Google!</strong><br>' +
+                'Độ dài mã: <code>' + resp.code.length + ' ký tự</code> (chuẩn ≤256B) · Redirect URI: <code>postmessage</code>.<br>' +
+                'Bấm <strong>Lưu trực tiếp vào Chanthe Hub cục bộ</strong> ngay bây giờ để backend đổi sang <code>refresh_token</code> và mã hóa AES-256-GCM.',
+                'ok'
+              );
+            },
+            error_callback: function (err) {
+              setStatus('<strong>Lỗi popup GIS Code:</strong> ' + (err.message || err.type || 'Popup bị đóng'), 'err');
+            }
+          });
+          client.requestCode();
+        } catch (e) {
+          setStatus('<strong>Lỗi nạp GIS:</strong> ' + (e.message || e), 'err');
+        }
+      });
+
+      document.getElementById('btnSaveToLocalHub').addEventListener('click', async function () {
+        if (!lastCapture) return;
+        const base = hubApiUrl.value.trim().replace(/\/$/, '');
+        if (!base) return setStatus('Hãy nhập địa chỉ API Chanthe Hub cục bộ (vd: http://localhost:4000).', 'err');
+        setStatus('Đang gửi dữ liệu sang Chanthe Hub (<code>' + base + '</code>) để mã hóa AES-256-GCM…', '');
+        try {
+          const endpoint = lastCapture.flow === 'gis_code'
+            ? base + '/api/oauth/exchange-code'
+            : base + '/api/oauth/import-refresh-token';
+          const payload = lastCapture.flow === 'gis_code'
+            ? { code: lastCapture.code, redirectUri: 'postmessage', email: lastCapture.email, label: 'chanthe.site GIS Code', scopes: lastCapture.scopes }
+            : { email: lastCapture.email, accessToken: lastCapture.accessToken, expiresIn: lastCapture.expiresIn, label: 'chanthe.site GIS Token', scopes: lastCapture.scopes };
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok) throw new Error(data.message || 'HTTP ' + res.status);
+          lastCapture = null;
+          resultActions.style.display = 'none';
+          setStatus(
+            '<strong>Đã lưu thành công vào Chanthe Hub!</strong> Tài khoản <code>' + (data.email || '') + '</code> đã được mã hóa AES-256-GCM trong PostgreSQL và xóa sạch khỏi bộ nhớ trình duyệt.',
+            'ok'
+          );
+        } catch (e) {
+          setStatus(
+            '<strong>Không gọi được Chanthe Hub cục bộ:</strong> ' + (e.message || e) +
+            '<br>Hãy đảm bảo Chanthe Hub đang chạy tại <code>' + base + '</code> (hoặc bấm <em>Sao chép JSON cấu hình</em> để dán vào trang OAuth 2.0 Studio).',
+            'err'
+          );
+        }
+      });
+
+      document.getElementById('btnCopyJson').addEventListener('click', function () {
+        if (!lastCapture) return;
+        const payload = lastCapture.flow === 'gis_code'
+          ? { flow: 'gis_code', redirectUri: 'postmessage', code: lastCapture.code, scopes: lastCapture.scopes }
+          : { access_token: lastCapture.accessToken, expires_in: lastCapture.expiresIn, scope: lastCapture.scopes.join(' '), token_type: 'Bearer' };
+        navigator.clipboard.writeText(JSON.stringify(payload, null, 2)).then(function () {
+          setStatus('<strong>Đã sao chép JSON vào clipboard!</strong> Bạn có thể dán trực tiếp vào Chanthe Hub → OAuth 2.0 Studio hoặc Nạp Token.', 'ok');
+        });
+      });
+
+      document.getElementById('btnClearMemory').addEventListener('click', function () {
+        lastCapture = null;
+        resultActions.style.display = 'none';
+        setStatus('Đã xóa sạch token tạm khỏi bộ nhớ trình duyệt.', '');
+      });
+    })();
+  </script>
 </body>
 </html>
