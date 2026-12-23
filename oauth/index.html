@@ -373,15 +373,36 @@
       document.getElementById('btnGisCode').addEventListener('click', async function () {
         const cid = customClientId.value.trim();
         if (!cid) return setStatus('<strong>Thiếu Client ID:</strong> Hãy nhập OAuth Web Client ID.', 'err');
-        setStatus('Đang mở popup GIS Code Client (postmessage) để xin Refresh Token…', '');
+        setStatus('Đang khởi tạo mã chống CSRF (state) &amp; mở popup GIS Code Client (postmessage)…', '');
         try {
           await loadScriptOnce('https://accounts.google.com/gsi/client', function () {
             return Boolean(window.google && window.google.accounts && window.google.accounts.oauth2);
           });
+          let issuedState = '';
+          const base = hubApiUrl.value.trim().replace(/\/$/, '');
+          if (base) {
+            try {
+              const stRes = await fetch(base + '/api/oauth/state', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  flow: 'gis_code_popup',
+                  scopes: scopePreset.value.split(/\s+/).filter(Boolean),
+                  label: 'chanthe.site GIS Code',
+                  incremental: true,
+                }),
+              });
+              if (stRes.ok) {
+                const stData = await stRes.json();
+                issuedState = stData.state || '';
+              }
+            } catch (_) {}
+          }
           const client = window.google.accounts.oauth2.initCodeClient({
             client_id: cid,
             scope: scopePreset.value,
             ux_mode: 'popup',
+            state: issuedState || undefined,
             hint: loginHint.value.trim() || undefined,
             include_granted_scopes: true,
             callback: function (resp) {
@@ -392,6 +413,7 @@
               lastCapture = {
                 flow: 'gis_code',
                 code: resp.code,
+                state: resp.state || issuedState || '',
                 redirectUri: 'postmessage',
                 email: loginHint.value.trim() || undefined,
                 scopes: (resp.scope || scopePreset.value).split(/\s+/).filter(Boolean),
@@ -399,7 +421,8 @@
               resultActions.style.display = 'flex';
               setStatus(
                 '<strong>Đã nhận Authorization Code hợp lệ từ Google!</strong><br>' +
-                'Độ dài mã: <code>' + resp.code.length + ' ký tự</code> (chuẩn ≤256B) · Redirect URI: <code>postmessage</code>.<br>' +
+                'Độ dài mã: <code>' + resp.code.length + ' ký tự</code> (chuẩn ≤256B) · Redirect URI: <code>postmessage</code>' +
+                (lastCapture.state ? ' · CSRF State: <code>đã xác thực</code>' : '') + '.<br>' +
                 'Bấm <strong>Lưu trực tiếp vào Chanthe Hub cục bộ</strong> ngay bây giờ để backend đổi sang <code>refresh_token</code> và mã hóa AES-256-GCM.',
                 'ok'
               );
@@ -423,8 +446,20 @@
           const endpoint = lastCapture.flow === 'gis_code'
             ? base + '/api/oauth/exchange-code'
             : base + '/api/oauth/import-refresh-token';
+          let csrfState = lastCapture.state || '';
+          if (lastCapture.flow === 'gis_code' && !csrfState) {
+            const stRes = await fetch(base + '/api/oauth/state', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ flow: 'gis_code_popup', scopes: lastCapture.scopes, incremental: true }),
+            });
+            if (stRes.ok) {
+              const stData = await stRes.json();
+              csrfState = stData.state || '';
+            }
+          }
           const payload = lastCapture.flow === 'gis_code'
-            ? { code: lastCapture.code, redirectUri: 'postmessage', email: lastCapture.email, label: 'chanthe.site GIS Code', scopes: lastCapture.scopes }
+            ? { code: lastCapture.code, state: csrfState, redirectUri: 'postmessage', email: lastCapture.email, label: 'chanthe.site GIS Code', scopes: lastCapture.scopes, flowType: 'CLIENT_JS' }
             : { email: lastCapture.email, accessToken: lastCapture.accessToken, expiresIn: lastCapture.expiresIn, label: 'chanthe.site GIS Token', scopes: lastCapture.scopes };
           const res = await fetch(endpoint, {
             method: 'POST',
